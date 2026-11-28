@@ -57,7 +57,7 @@ object DeploymentSettings {
         Docker / maintainer     := "Joh doe",
         Docker / dockerUsername := Some("cheleb"),
         Docker / packageName    := "world-of-scala",
-        dockerBaseImage         := "azul/zulu-openjdk-alpine:23-latest",
+        dockerBaseImage         := "azul/zulu-openjdk-alpine:27-latest",
         dockerUpdateLatest      := true,
         dockerExposedPorts      := Seq(8000)
       ) ++ (overrideDockerRegistry match {
