@@ -65,13 +65,13 @@ lazy val root = project
   )
   .disablePlugins(RevolverPlugin)
   .settings(
-    publish / skip  := true,
-    Global / onLoad := {
-      val old = (Global / onLoad).value
-      // compose the new transition on top of the existing one
-      // in case your plugins are using this hook.
-      startupTransition compose old
-    }
+    publish / skip := true
+    // Global / onLoad := {
+    //   val old = (Global / onLoad).value
+    //   // compose the new transition on top of the existing one
+    //   // in case your plugins are using this hook.
+    //   startupTransition compose old
+    // }
   )
 lazy val domain = crossProject(JSPlatform, JVMPlatform)
   .crossType(CrossType.Pure)
