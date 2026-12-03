@@ -27,7 +27,7 @@ object Dependencies {
     val zioOpenTelemetryBootstrap     = "0.0.5"
     val openTelemetryRuntimeTelemetry = "2.33.1-alpha"
     val zioJson                       = "1.1.3"
-    val zioMagnum                     = "4.2.0"
+    val zioMagnum                     = "4.2.1"
     val zioMock                       = "1.0.0-RC12"
     val zioPrelude                    = "1.0.0-RC49"
     val zioSchema                     = "1.8.5"
