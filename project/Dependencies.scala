@@ -5,7 +5,7 @@ import org.portablescala.sbtplatformdeps.PlatformDepsPlugin.autoImport._
 
 object Dependencies {
   val Versions = new {
-    val chimney                       = "2.1.1"
+    val chimney                       = "2.1.2"
     val flywaydb                      = "13.13.0"
     val frontroute                    = "0.19.0"
     val iron                          = "3.4.1"
