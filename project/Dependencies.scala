@@ -23,7 +23,7 @@ object Dependencies {
     val zio                           = "2.1.27"
     val zioConfig                     = "4.1.2"
     val zioLogging                    = "2.5.5"
-    val zioLaminarTapir               = "8.1.7"
+    val zioLaminarTapir               = "8.2.1"
     val zioOpenTelemetryBootstrap     = "0.0.5"
     val openTelemetryRuntimeTelemetry = "2.33.1-alpha"
     val zioJson                       = "1.1.3"
