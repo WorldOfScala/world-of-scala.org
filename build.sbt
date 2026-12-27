@@ -16,13 +16,7 @@ val isCI = Try(sys.env.getOrElse("CI", "false").toBoolean).getOrElse(false)
 
 val scala3 = "3.10.1"
 
-name := "World Of Scala"
-
-libraryDependencies += "dev.cheleb" % "threesjs_sjs1_3" % Versions.threesjs % Skills
-
-skillsJarsOutputDir := Some(file(".agents/skills"))
-
-lazy val startupTransition: State => State = { s: State =>
+lazy val startupTransition: State => State = { (s: State) =>
   "extractSkillsJars" :: s
 }
 
@@ -48,6 +42,12 @@ inThisBuild(
   }
 )
 
+// Defined by sbt-git but not consumed here, since sbt-dynver computes the version.
+Global / excludeLintKeys ++= Set(
+  com.github.sbt.git.SbtGit.GitKeys.gitDescribedVersion,
+  com.github.sbt.git.SbtGit.GitKeys.gitUncommittedChanges
+)
+
 //
 // This is static generation settings to be used in server project
 // Illustrate how to use the generator project to generate static files with twirl
@@ -65,7 +65,11 @@ lazy val root = project
   )
   .disablePlugins(RevolverPlugin)
   .settings(
-    publish / skip := true
+    name                := "World Of Scala",
+    libraryDependencies += "dev.cheleb" % "threesjs_sjs1_3" % Versions.threesjs % Skills,
+    skillsJarsOutputDir := Some(file(".agents/skills")),
+    Test / fork         := false,
+    publish / skip      := true
     // Global / onLoad := {
     //   val old = (Global / onLoad).value
     //   // compose the new transition on top of the existing one
@@ -106,10 +110,12 @@ lazy val server = project
   .enablePlugins(FullstackPlugin, JavaAppPackaging, DockerPlugin, AshScriptPlugin)
   .settings(
     fork := true,
+    // zillen (zio testcontainers) still depends on zio-json 0.4.x
+    libraryDependencySchemes += "dev.zio" %% "zio-json" % VersionScheme.Always % Test,
     serverLibraryDependencies,
     testingLibraryDependencies
   )
-  .settings(dockerSettings: _*)
+  .settings(dockerSettings*)
   .dependsOn(domainBackend, persistenceMagnum, sharedJvm)
   .settings(
     publish / skip := true
@@ -161,6 +167,12 @@ lazy val client = scalajsProject("client")
       }
     }
   )
+  .settings(
+    // sbt 2 links into <root>/target/out, from where modules/client/node_modules can't be resolved
+    // and where the managed scripts (MAIN_JS_PATH) don't look.
+    Compile / fastLinkJS / scalaJSLinkerOutputDirectory := clientLinkerOutput("fastopt").value,
+    Compile / fullLinkJS / scalaJSLinkerOutputDirectory := clientLinkerOutput("opt").value
+  )
   .settings(scalacOptions ++= usedScalacOptions)
   .settings(clientLibraryDependencies)
   .dependsOn(sharedJs)
@@ -193,7 +205,9 @@ lazy val sharedJvm = shared.jvm
 
 lazy val sharedJs = shared.js
 
-Test / fork := false
+def clientLinkerOutput(stage: String) = Def.setting {
+  baseDirectory.value / "target" / s"scala-${scalaVersion.value}" / s"${moduleName.value}-$stage"
+}
 
 def scalajsProject(projectId: String): Project =
   Project(
@@ -202,8 +216,6 @@ def scalajsProject(projectId: String): Project =
   )
     .enablePlugins(ScalaJSPlugin)
     .disablePlugins(RevolverPlugin)
-    .settings(nexusNpmSettings)
-    .settings(Test / requireJsDomEnv := true)
     .settings(
       scalacOptions := Seq(
         "-scalajs",
