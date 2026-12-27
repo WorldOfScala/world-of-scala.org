@@ -42,6 +42,12 @@ inThisBuild(
   }
 )
 
+// Defined by sbt-git but not consumed here, since sbt-dynver computes the version.
+Global / excludeLintKeys ++= Set(
+  com.github.sbt.git.SbtGit.GitKeys.gitDescribedVersion,
+  com.github.sbt.git.SbtGit.GitKeys.gitUncommittedChanges
+)
+
 //
 // This is static generation settings to be used in server project
 // Illustrate how to use the generator project to generate static files with twirl
