@@ -2,8 +2,6 @@ import com.typesafe.sbt.packager.archetypes.JavaAppPackaging
 import com.typesafe.sbt.packager.archetypes.scripts.AshScriptPlugin
 import com.typesafe.sbt.packager.docker.DockerPlugin
 import com.typesafe.sbt.SbtNativePackager.autoImport._
-import com.typesafe.sbt.web._
-import com.typesafe.sbt.web.Import._
 
 import java.nio.charset.StandardCharsets
 import java.nio.file.Files
@@ -14,11 +12,6 @@ import org.scalajs.sbtplugin._
 import sbt._
 import sbt.Keys._
 
-import scalajsbundler.sbtplugin._
-import scalajsbundler.sbtplugin.WebScalaJSBundlerPlugin
-import scalajsbundler.sbtplugin.ScalaJSBundlerPlugin.autoImport._
-
-import webscalajs.WebScalaJS.autoImport._
 import scala.util.control.NoStackTrace
 
 class NoVersionException extends RuntimeException("VERSION env variable not set") with NoStackTrace
@@ -37,16 +30,6 @@ object DeploymentSettings {
   val mode = sys.env.getOrElse("MOD", "dev")
 
   val overrideDockerRegistry = sys.env.get("LOCAL_DOCKER_REGISTRY").isDefined
-
-  def nexusNpmSettings =
-    sys.env
-      .get("NEXUS")
-      .map(url =>
-        npmExtraArgs ++= Seq(
-          s"--registry=$url/repository/npm-public/"
-        )
-      )
-      .toSeq
 
   lazy val dockerSettings = mode match {
     case "Docker" =>

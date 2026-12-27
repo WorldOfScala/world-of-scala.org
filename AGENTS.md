@@ -4,7 +4,7 @@ A full-stack Scala web application: Scala 3 backend (ZIO, Tapir, ZIO-Magnum, Ope
 
 ## Build & Test
 
-**Build tool:** sbt 1.13.0 (Scala 3.9.0). The project uses `sbt-fullstack-js` plugin with managed scripts in `scripts-managed/`.
+**Build tool:** sbt 2.1.4 (Scala 3.9.0). The project uses `sbt-fullstack-js` plugin with managed scripts in `scripts-managed/`.
 
 | Command | Description |
 |---|---|

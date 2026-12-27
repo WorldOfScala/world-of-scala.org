@@ -1,10 +1,9 @@
 import sbt._
 import sbt.Keys._
 import com.skillsjars.sbt.SkillsJarsPlugin.autoImport._
-import org.portablescala.sbtplatformdeps.PlatformDepsPlugin.autoImport._
 
 object Dependencies {
-  val Versions = new {
+  object Versions {
     val chimney                       = "2.1.2"
     val flywaydb                      = "13.13.0"
     val frontroute                    = "0.19.0"
@@ -101,43 +100,43 @@ object Dependencies {
       jwtDependencies ++
       loggingDependencies
 
-    val testingLibraryDependencies =
-      libraryDependencies ++= Seq(
-        "org.scalameta" %%% "munit"        % Versions.mUnit % Test,
-        "dev.zio"       %%% "zio-test"     % Versions.zio   % Test,
-        "dev.zio"       %%% "zio-test-sbt" % Versions.zio   % Test
-      )
-
-    val sharedJvmAndJsLibraryDependencies: Setting[Seq[ModuleID]] =
-      libraryDependencies ++= Seq(
-        "com.softwaremill.sttp.tapir" %%% "tapir-zio"                      % Versions.tapir,
-        "com.softwaremill.sttp.tapir" %%% "tapir-json-zio"                 % Versions.tapir,
-        "com.softwaremill.sttp.tapir" %%% "tapir-iron"                     % Versions.tapir,
-        "dev.cheleb"                  %%% "laminar-form-derivation-shared" % Versions.laminarFormDerivation,
-        "dev.cheleb"                  %%% "zio-tapir-shared"               % Versions.zioLaminarTapir,
-        "dev.zio"                     %%% "zio-json"                       % Versions.zioJson,
-        "dev.zio"                     %%% "zio-prelude"                    % Versions.zioPrelude,
-        "dev.zio"                     %%% "zio-prelude-magnolia"           % Versions.zioPrelude,
-        "io.github.iltotore"           %% "iron-zio"                       % Versions.iron
-      )
-
-    val clientLibraryDependencies: Setting[Seq[ModuleID]] =
-      libraryDependencies ++= Seq(
-        // pull laminar 17.1.0
-        "dev.cheleb" %%% "laminar-form-derivation-ui5" % Versions.laminarFormDerivation,
-        // pull tapir-sttp-client and zio-tapir
-        "dev.cheleb"    %%% "zio-tapir-laminar" % Versions.zioLaminarTapir,
-        "io.frontroute" %%% "frontroute"        % Versions.frontroute,
-        "dev.cheleb"    %%% "threesjs"          % Versions.threesjs
-      )
-
-    val clientAndServerLibraries = Seq(
+  val testingLibraryDependencies =
+    libraryDependencies ++= Seq(
+      "org.scalameta" %% "munit"        % Versions.mUnit % Test,
+      "dev.zio"       %% "zio-test"     % Versions.zio   % Test,
+      "dev.zio"       %% "zio-test-sbt" % Versions.zio   % Test
     )
 
-    val staticFilesGeneratorDependencies =
-      libraryDependencies ++= Seq(
-        "com.github.scopt" %% "scopt"        % Versions.scopt,
-        "com.lihaoyi"      %% "os-lib"       % Versions.osLib,
-        "org.slf4j"         % "slf4j-simple" % Versions.slf4j
-      )
+  val sharedJvmAndJsLibraryDependencies: Setting[Seq[ModuleID]] =
+    libraryDependencies ++= Seq(
+      "com.softwaremill.sttp.tapir" %% "tapir-zio"                      % Versions.tapir,
+      "com.softwaremill.sttp.tapir" %% "tapir-json-zio"                 % Versions.tapir,
+      "com.softwaremill.sttp.tapir" %% "tapir-iron"                     % Versions.tapir,
+      "dev.cheleb"                  %% "laminar-form-derivation-shared" % Versions.laminarFormDerivation,
+      "dev.cheleb"                  %% "zio-tapir-shared"               % Versions.zioLaminarTapir,
+      "dev.zio"                     %% "zio-json"                       % Versions.zioJson,
+      "dev.zio"                     %% "zio-prelude"                    % Versions.zioPrelude,
+      "dev.zio"                     %% "zio-prelude-magnolia"           % Versions.zioPrelude,
+      "io.github.iltotore"          %% "iron-zio"                       % Versions.iron
+    )
+
+  val clientLibraryDependencies: Setting[Seq[ModuleID]] =
+    libraryDependencies ++= Seq(
+      // pull laminar 17.1.0
+      "dev.cheleb" %% "laminar-form-derivation-ui5" % Versions.laminarFormDerivation,
+      // pull tapir-sttp-client and zio-tapir
+      "dev.cheleb"    %% "zio-tapir-laminar" % Versions.zioLaminarTapir,
+      "io.frontroute" %% "frontroute"        % Versions.frontroute,
+      "dev.cheleb"    %% "threesjs"          % Versions.threesjs
+    )
+
+  val clientAndServerLibraries = Seq(
+  )
+
+  val staticFilesGeneratorDependencies =
+    libraryDependencies ++= Seq(
+      "com.github.scopt" %% "scopt"        % Versions.scopt,
+      "com.lihaoyi"      %% "os-lib"       % Versions.osLib,
+      "org.slf4j"         % "slf4j-simple" % Versions.slf4j
+    )
 }

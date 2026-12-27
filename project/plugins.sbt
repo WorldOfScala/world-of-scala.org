@@ -1,10 +1,6 @@
 // scalafmt: { maxColumn = 120, style = defaultWithAlign }
 
 addSbtPlugin("org.scala-js" % "sbt-scalajs"        % "1.23.0")
-addSbtPlugin("org.scala-js" % "sbt-jsdependencies" % "1.0.2")
-
-// addSbtPlugin("ch.epfl.scala" % "sbt-scalajs-bundler"     % "0.21.1")
-// addSbtPlugin("ch.epfl.scala" % "sbt-web-scalajs-bundler" % "0.21.1")
 
 addSbtPlugin("org.scalameta"  % "sbt-scalafmt"        % "2.6.2")
 addSbtPlugin("ch.epfl.scala"  % "sbt-scalafix"     % "0.14.10")
@@ -20,12 +16,10 @@ addSbtPlugin("org.portable-scala" % "sbt-scalajs-crossproject" % "1.4.0")
 addSbtPlugin("com.github.sbt"     % "sbt-dynver"               % "5.2.0")
 addSbtPlugin("com.github.sbt"     % "sbt-unidoc"               % "0.6.1")
 addSbtPlugin("com.github.sbt"     % "sbt-ghpages"              % "0.10.0")
-addSbtPlugin("dev.cheleb"         % "sbt-fullstack-js"         % "0.8.0")
+addSbtPlugin("dev.cheleb"         % "sbt-fullstack-js"         % "0.10.0")
 // will reStart server on code modification.
 addSbtPlugin("com.indoorvivants" % "sbt-revolver" % "0.11.2")
 // Giter8 support
 addSbtPlugin("org.foundweekends.giter8" % "sbt-giter8-scaffold" % "0.18.0")
-// Scalafix
-addSbtPlugin("ch.epfl.scala" % "sbt-scalafix" % "0.14.10")
 addSbtPlugin("com.skillsjars" % "skillsjars-sbt-plugin" % "0.1.0")
 

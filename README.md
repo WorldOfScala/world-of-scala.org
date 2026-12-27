@@ -98,7 +98,7 @@ The project can also be deployed in a Kubernetes environment using ArgoCD for co
 ## Pre-requisites
 
 *   JDK 23 (Zulu)
-*   sbt 1.13.0
+*   sbt 2.1.4
 *   Scala 3.9.0
 *   bun (Node.js package manager used for client dev server and npm operations)
 *   Docker running
